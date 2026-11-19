@@ -50,3 +50,47 @@ minimap2 -ax map-ont -t 10 $REF $READS \
   | samtools sort -@ 10 -o /nfs/home/jpadill4/wg_run/cher_wg.sorted.bam
 
 samtools index /nfs/home/jpadill4/wg_run/cher_wg.sorted.bam
+------------------------------------------------
+
+#!/bin/bash
+#SBATCH --job-name minimap2
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=campus
+#SBATCH --qos=campus
+#SBATCH --time=12:00:00
+#SBATCH --mem=60G
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=jpadill4@utk.edu
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate svs
+
+# Run cutesv on two sequence sets
+for BAM in /lustre/isaac24/proj/UTK0505/jpadill4/module
+/*bam
+do
+# The */ matches any text ending with a forward slash.
+SAMPLE="${BAM##*/}"
+# second, remove .bam from the file name
+SAMPLE="${SAMPLE%.bam}"
+
+# We need a working directory, separate for each sample, for cutesv
+mkdir -p ${SAMPLE}_workdir
+
+cuteSV \
+$BAM \
+/lustre/isaac24/proj/UTK0505/module3_data/CherBrave3.fq.gz |
+$SAMPLE.vcf \
+${SAMPLE}_workdir \
+-- max_cluster_bias_INS 1000 \
+-- diff_ratio_merging_INS 0.9 \
+-- max_cluster_bias_DEL 1000 \
+-- diff_ratio_merging_DEL 0.5 \
+-- genotype \
+-- threads 8
+
+done
+

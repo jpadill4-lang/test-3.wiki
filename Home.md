@@ -25,7 +25,6 @@ conda activate svs
 for FASTQ in /lustre/isaac24/proj/UTK0505/jpadill4/module3/01_fastplong/*trimmed.fq.gz
 do
 
-  # The */ matches any text ending with a forward slash.
   SAMPLE="${FASTQ##*/}"
   # second, remove trimmed.fq.gz from the file name
   SAMPLE="${SAMPLE%.trimmed.fq.gz}"

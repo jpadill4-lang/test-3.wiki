@@ -145,6 +145,7 @@ awk 'NR==1 || /Chr09/' /nfs/home/jpadill4/wg_run/CherBrave3_wg.coverage.txt
 
 
 
-Questions
+# Questions Response
+
 In the lab, only 89.62% of primary reads mapped, while 99.91% mapped against the whole genome. The 1,947,083 reads landed on chromosome 9 in the lab, while the whole genome had 169,262 (7.8%). Chromosome 9's mean depth was 182× versus 25.6×, with mean MAPQ being 36.4 versus 52.7, so the lab's 98.22% mapped headline hid some mismapping. But I remember there being an error in the lab, which I thought I accounted for but upon rewatching the videos, I'm not entirely sure I did in my code? On another note, Chromosome 9 had 30,095 calls in lab versus 6,038 whole-genome in my code, breaking it down as, DEL 15,608 : 3,349, INS 13,754 : 2,573, DUP 529 : 13, INV 204 : 19, BND 0 : 84. So about 80% of the lab calls may have likely come from foreign reads forced onto chromosome 9, and BND can only appear once other chromosomes exist (I asked AI [claude] about this last sentence but don't fully understand). I imagine that we would be mapping long reads to partial references in the cases of either super rare non-model organisms in general, or extinct animals who may have had some DNA degradation? I definitely think this level of mismapping could lead me to the wrong conclusions especially in the cases where we do not have reliable long references. I would try to mitigate this not only methodologically by filtering but also by theoretically not jumping to conclusions to quickly and being transparent about the potential limitations of my study!
 
